@@ -24,4 +24,8 @@
     "LOG_CHANNEL": "stderr",
     "QUEUE_CONNECTION": "sync"
   }
+      "framework": null,
+  "outputDirectory": "public",
+  "regions": ["sin1"],
+  "functions": {
 }
