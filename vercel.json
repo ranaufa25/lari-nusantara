@@ -8,7 +8,8 @@
     }
   },
   "routes": [
-    { "handle": "filesystem" },
+    { "src": "/(images|build)/(.*)", "dest": "/$1/$2" },
+    { "src": "/(favicon\\.ico|robots\\.txt)", "dest": "/$1" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ],
   "env": {
