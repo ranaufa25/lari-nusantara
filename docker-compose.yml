@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    container_name: lari_app
+    command: sh docker/start.sh
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: lari_db
+    environment:
+      MYSQL_DATABASE: lari_db
+      MYSQL_USER: lari
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      # 3307 supaya tidak bentrok dengan MySQL/XAMPP yang mungkin sudah ada di laptop
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
