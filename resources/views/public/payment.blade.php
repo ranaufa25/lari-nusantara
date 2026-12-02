@@ -18,6 +18,10 @@
             <h1 class="display text-5xl sm:text-6xl">Selesaikan <span class="text-volt">pembayaran.</span></h1>
             <p class="hand rotate-[-3deg] text-3xl">Hampir sampai garis finish!</p>
         </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+            (TEMPEL TOMBOL WHATSAPP DI SINI)
+            <p class="text-sm text-white/40">Simpan kode <span class="font-mono text-white">{{ $registration->code }}</span> supaya bisa cek nomor BIB nanti.</p>
+        </div>
         <ol class="mt-8 grid grid-cols-4 gap-2">
             @foreach (['Daftar', 'Bayar', 'Verifikasi', 'BIB terbit'] as $i => $label)
                 <li>

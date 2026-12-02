@@ -24,7 +24,10 @@
             <h1 class="font-mono text-4xl font-bold tracking-wider sm:text-5xl">{{ $registration->code }}</h1>
             <span class="tag {{ $registration->statusClasses() }}">{{ $registration->statusLabel() }}</span>
         </div>
-        <p class="mt-2 text-sm text-white/40">Simpan kode ini atau screenshot halaman ini.</p>
+                <div class="mt-4 flex flex-wrap items-center gap-3">
+            (TEMPEL TOMBOL WHATSAPP DI SINI)
+            <p class="text-sm text-white/40">Kirim kode dan link halaman ini ke WhatsApp-mu supaya tidak hilang.</p>
+        </div>
 
         @if ($registration->status !== 'cancelled')
             <ol class="mt-8 grid grid-cols-4 gap-2">

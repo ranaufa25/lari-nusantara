@@ -10,6 +10,7 @@
             <p class="mt-5 max-w-md text-lg text-white/60">Masukkan kode yang kamu dapat setelah mendaftar untuk melihat status pembayaran dan nomor BIB.</p>
         </div>
 
+        <div class="space-y-6">
         <form method="POST" action="{{ route('registration.lookup') }}" class="glass p-6 sm:p-8">
             @csrf
             <label for="code" class="label-d">Kode pendaftaran</label>
@@ -26,6 +27,27 @@
                     atau <a href="{{ route('my.registrations') }}" class="font-semibold text-volt underline">masuk dengan Google</a> untuk melihat semua pendaftaranmu.
                 @endif
             </p>
+               </form>
+
+        {{-- Lupa kode: cari dengan email + nomor HP --}}
+        <form method="POST" action="{{ route('registration.lookup.contact') }}" class="glass p-6 sm:p-8">
+            @csrf
+            <p class="font-bold">Lupa kode pendaftaran?</p>
+            <p class="mt-1 text-sm text-white/50">Masukkan email dan nomor HP yang kamu pakai saat mendaftar.</p>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label class="label-d" for="lookup_email">Email</label>
+                    <input id="lookup_email" type="email" name="email" value="{{ old('email') }}" class="field-d" placeholder="nama@email.com" required>
+                </div>
+                <div>
+                    <label class="label-d" for="lookup_phone">Nomor HP</label>
+                    <input id="lookup_phone" name="phone" value="{{ old('phone') }}" class="field-d" placeholder="081234567890" required>
+                </div>
+            </div>
+            @error('contact')<p class="mt-2 text-sm text-rose-300">{{ $message }}</p>@enderror
+            @error('email')<p class="mt-2 text-sm text-rose-300">{{ $message }}</p>@enderror
+            <button class="btn-glass mt-5 w-full">Cari pendaftaranku</button>
         </form>
+        </div>
     </div>
 @endsection

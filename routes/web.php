@@ -18,6 +18,9 @@ Route::get('/daftar/{category}', [RegistrationController::class, 'create'])->nam
 Route::post('/daftar', [RegistrationController::class, 'store'])->name('registration.store');
 Route::get('/cek-status', [RegistrationController::class, 'check'])->name('registration.check');
 Route::post('/cek-status', [RegistrationController::class, 'lookup'])->name('registration.lookup');
+Route::post('/cek-status/kontak', [RegistrationController::class, 'lookupByContact'])
+    ->middleware('throttle:10,1') // maksimal 10 percobaan per menit
+    ->name('registration.lookup.contact');
 Route::get('/status/{code}', [RegistrationController::class, 'status'])->name('registration.status');
 Route::get('/bayar/{code}', [RegistrationController::class, 'payment'])->name('registration.payment');
 Route::post('/bayar/{code}', [RegistrationController::class, 'pay'])->name('registration.pay');

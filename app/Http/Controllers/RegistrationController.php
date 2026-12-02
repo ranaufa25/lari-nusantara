@@ -121,6 +121,33 @@ class RegistrationController extends Controller
         return redirect()->route('registration.status', $code);
     }
 
+        /** Lupa kode: cari pendaftaran dengan email + nomor HP. */
+    public function lookupByContact(Request $request)
+    {
+        $data = $request->validate([
+            'email' => ['required', 'email'],
+            'phone' => ['required', 'string', 'max:20'],
+        ]);
+
+        $phone = Registration::normalizePhone($data['phone']);
+        $registrations = Registration::with('category.event')
+            ->where('email', $data['email'])
+            ->latest()
+            ->get()
+            ->filter(fn ($r) => Registration::normalizePhone($r->phone) === $phone)
+            ->values();
+
+        if ($registrations->isEmpty()) {
+            return back()->withInput()->withErrors(['contact' => 'Tidak ada pendaftaran dengan email dan nomor HP tersebut.']);
+        }
+
+        if ($registrations->count() === 1) {
+            return redirect()->route('registration.status', $registrations->first()->code);
+        }
+
+        return view('public.found', compact('registrations'));
+    }
+
     public function status(string $code)
     {
         $registration = Registration::with(['category.event', 'payments', 'result'])

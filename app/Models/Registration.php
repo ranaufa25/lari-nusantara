@@ -117,6 +117,25 @@ class Registration extends Model
             ->where('created_at', '<', now()->subHours(config('race.payment_hours')));
     }
 
+        /** Samakan format nomor HP: 0812.. / +62812.. / 62812.. menjadi 62812.. */
+    public static function normalizePhone(?string $phone): string
+    {
+        $digits = preg_replace('/\D/', '', (string) $phone);
+
+        return str_starts_with($digits, '0') ? '62'.substr($digits, 1) : $digits;
+    }
+
+    /** Link WhatsApp untuk mengirim kode + link status ke nomor peserta sendiri. */
+    public function whatsappLink(): string
+    {
+        $text = "Pendaftaran {$this->category->event->name}\n"
+            ."Kode: {$this->code}\n"
+            ."Kategori: {$this->category->name} {$this->category->title}\n"
+            .'Cek status & nomor BIB: '.route('registration.status', $this->code);
+
+        return 'https://wa.me/'.self::normalizePhone($this->phone).'?text='.rawurlencode($text);
+    }
+    
     public function canUploadProof(): bool
     {
         return in_array($this->status, ['pending', 'rejected'], true);
