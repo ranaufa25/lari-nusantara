@@ -13,7 +13,7 @@
             <div class="flex items-center gap-1 text-sm font-semibold">
                 <a href="{{ route('home') }}#kategori" class="hidden rounded-full px-3.5 py-2 text-white/60 hover:text-white md:block">Kategori</a>
                 <a href="{{ route('home') }}#rute" class="hidden rounded-full px-3.5 py-2 text-white/60 hover:text-white md:block">Rute</a>
-                <a href="{{ route('results') }}" class="rounded-full px-3.5 py-2 {{ request()->routeIs('results') ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white' }}">Hasil</a>
+                <a href="{{ route('results') }}" class="hidden rounded-full px-3.5 py-2 sm:block {{ request()->routeIs('results') ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white' }}">Hasil</a>
                 <a href="{{ route('registration.check') }}" class="hidden rounded-full px-3.5 py-2 sm:block {{ request()->routeIs('registration.check', 'registration.status') ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white' }}">Cek status</a>
 
                 @if ($participant)
@@ -40,6 +40,22 @@
                 @elseif ($googleEnabled)
                     <a href="{{ route('auth.google') }}" class="hidden rounded-full px-3.5 py-2 text-white/60 hover:text-white sm:block">Masuk</a>
                 @endif
+
+                {{-- Menu HP --}}
+                <details class="relative md:hidden">
+                    <summary class="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-full border border-white/15 text-white">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </summary>
+                    <div class="absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-ink-2 py-2 text-[15px] shadow-2xl">
+                        <a href="{{ route('home') }}#kategori" class="block px-4 py-2.5 text-white/80 hover:bg-white/5">Kategori</a>
+                        <a href="{{ route('home') }}#rute" class="block px-4 py-2.5 text-white/80 hover:bg-white/5">Rute</a>
+                        <a href="{{ route('results') }}" class="block px-4 py-2.5 text-white/80 hover:bg-white/5">Hasil</a>
+                        <a href="{{ route('registration.check') }}" class="block px-4 py-2.5 font-bold text-volt hover:bg-white/5">Cek status &amp; BIB</a>
+                        @if (! $participant && $googleEnabled)
+                            <a href="{{ route('auth.google') }}" class="block px-4 py-2.5 text-white/80 hover:bg-white/5">Masuk</a>
+                        @endif
+                    </div>
+                </details>
 
                 <a href="{{ route('home') }}#kategori" class="ml-2 inline-flex items-center gap-1.5 rounded-full bg-volt px-4 py-2 font-bold text-ink hover:brightness-95">
                     Daftar
