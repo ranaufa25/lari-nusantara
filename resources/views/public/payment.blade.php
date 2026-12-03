@@ -19,7 +19,10 @@
             <p class="hand rotate-[-3deg] text-3xl">Hampir sampai garis finish!</p>
         </div>
         <div class="mt-4 flex flex-wrap items-center gap-3">
-            (TEMPEL TOMBOL WHATSAPP DI SINI)
+            <a href="{{ $registration->whatsappLink() }}" target="_blank" rel="noopener" class="btn-glass">
+                <svg class="h-4 w-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+                Simpan ke WhatsApp
+            </a>
             <p class="text-sm text-white/40">Simpan kode <span class="font-mono text-white">{{ $registration->code }}</span> supaya bisa cek nomor BIB nanti.</p>
         </div>
         <ol class="mt-8 grid grid-cols-4 gap-2">
